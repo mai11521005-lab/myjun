@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5efe5">
+  <title>My巡</title>
+
+  <style>
+    :root {
+      --bg: #f5efe5;
+      --card: #fffaf2;
+      --text: #403a35;
+      --sub: #81786f;
+      --green: #6f7f5a;
+      --green-dark: #536145;
+      --red: #b84d41;
+      --pink: #dca2aa;
+      --line: #ded3c4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Hiragino Sans", "Yu Gothic", sans-serif;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      max-width: 560px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding-bottom: 90px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 18px 12px;
+      background: rgba(245, 239, 229, 0.94);
+      backdrop-filter: blur(12px);
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 30px;
+    }
+
+    h2 {
+      margin: 0;
+    }
+
+    main {
+      padding: 0 16px;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--sub);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .muted {
+      color: var(--sub);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 8px 26px rgba(70, 55, 40, 0.07);
+    }
+
+    .hero {
+      padding: 24px;
+      margin: 8px 0 18px;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 250, 242, 0.98),
+        rgba(235, 222, 203, 0.85)
+      );
+    }
+
+    .hero h2 {
+      margin: 5px 0 8px;
+      font-size: 26px;
+    }
+
+    .small {
+      margin: 0;
+      color: var(--red);
+      font-size: 12px;
+    }
+
+    .course-grid,
+    .list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .course-card {
+      width: 100%;
+      padding: 18px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .course-card h3 {
+      margin: 0 0 4px;
+      font-size: 19px;
+    }
+
+    .seal {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--red);
+      border-radius: 50%;
+      color: var(--red);
+      font-family: "Yu Mincho", serif;
+      transform: rotate(-7deg);
+    }
+
+    .progress {
+      height: 10px;
+      margin: 14px 0 8px;
+      overflow: hidden;
+      background: #e7ded1;
+      border-radius: 999px;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .quick {
+      padding: 18px;
+      color: var(--text);
+      text-align: left;
+    }
+
+    .quick span {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 25px;
+    }
+
+    .quick b,
+    .quick small {
+      display: block;
+    }
+
+    .quick small {
+      margin-top: 4px;
+      color: var(--sub);
+    }
+
+    .section {
+      margin-top: 24px;
+    }
+
+    .view-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 8px 0 16px;
+    }
+
+    .back {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-size: 38px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .filters input {
+      grid-column: 1 / -1;
+    }
+
+    select,
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #fffdf8;
+      color: var(--text);
+    }
+
+    .list-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card);
+      color: var(--text);
+      text-align: left;
+    }
+
+    .number {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 14px;
+      background: #ece2d5;
+      font-weight: bold;
+    }
+
+    .meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .meta h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+    }
+
+    .meta p {
+      margin: 0;
+      overflow: hidden;
+      color: var(--sub);
+      font-size: 12px;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .status {
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .done {
+      color: var(--red);
+    }
+
+    .todo {
+      color: var(--sub);
+    }
+
+    .detail-card {
+      padding: 22px;
+    }
+
+    .temple-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .reading {
+      color: var(--sub);
+      font-size: 13px;
+    }
+
+    .info {
+      padding-top: 16px;
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    .info label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--sub);
+      font-size: 11px;
+    }
+
+    .info p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .primary,
+    .secondary {
+      padding: 13px;
+      border: 0;
+      border-radius: 14px;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: var(--green);
+      color: white;
+    }
+
+    .secondary {
+      background: #eee3d5;
+      color: var(--text);
+    }
+
+    .secondary.active {
+      background: #f1d7db;
+      color: #89515a;
+    }
+
+    .map-button {
+      display: block;
+      margin-top: 10px;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .save-button {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .empty {
+      padding: 32px 22px;
+      text-align: center;
+    }
+
+    .empty-icon {
+      margin-bottom: 10px;
+      font-size: 42px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      z-index: 20;
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: rgba(255, 250, 242, 0.95);
+      backdrop-filter: blur(14px);
+      transform: translateX(-50%);
+    }
+
+    .bottom-nav button {
+      display: grid;
+      gap: 3px;
+      place-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--sub);
+    }
+
+    .bottom-nav button.active {
+      color: var(--green-dark);
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+
+    <header>
+      <div>
+        <p class="eyebrow">Pilgrimage Journal</p>
+        <h1>My巡</h1>
+      </div>
+      <div>🌸</div>
+    </header>
+
+    <main>
+
+      <section id="homeView" class="view active">
+
+        <div class="hero card">
+          <p class="small">わたしだけの巡礼帳</p>
+          <h2>今日も、ひとつずつ。</h2>
+          <p class="muted">
+            参拝記録は、この端末の中に自動保存されます。
+          </p>
+        </div>
+
+        <div id="courseCards" class="course-grid"></div>
+
+        <div class="quick-grid">
+          <button class="quick card" onclick="showView('templesView')">
+            <span>📿</span>
+            <b>寺院一覧</b>
+            <small>済・未を確認</small>
+          </button>
+
+          <button class="quick card" onclick="showView('favoritesView')">
+            <span>🌸</span>
+            <b>お気に入り</b>
+            <small>また行きたい場所</small>
+          </button>
+
+          <button class="quick card" onclick="showView('journalView')">
+            <span>📖</span>
+            <b>巡礼日記</b>
+            <small>参拝日ごとの記録</small>
+          </button>
+
+          <button class="quick card" onclick="showView('templesView')">
+            <span>🗺️</span>
+            <b>地図</b>
+            <small>寺院から開く</small>
+          </button>
+        </div>
+
+        <section class="section">
+          <h2>最近のお参り</h2>
+          <div id="recentList" class="list"></div>
+        </section>
+
+      </section>
+
+      <section id="templesView" class="view">
+
+        <div class="view-head">
+          <button class="back" onclick="showView('homeView')">‹</button>
+          <div>
+            <p class="eyebrow">Temple List</p>
+            <h2>寺院一覧</h2>
+          </div>
+        </div>
+
+        <div class="filters card">
+          <select id="courseFilter" onchange="renderTempleList()">
+            <option value="all">すべての霊場</option>
+            <option value="kanto88">関東88</option>
+            <option value="bando33">坂東33</option>
+            <option value="kitakanto36">北関東36</option>
+          </select>
+
+          <select id="sortSelect" onchange="renderTempleList()">
+            <option value="number">札所番号順</option>
+            <option value="unvisited">未参拝を先に</option>
+            <option value="prefecture">都道府県順</option>
+          </select>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="寺院名・住所で検索"
+            oninput="renderTempleList()"
+          >
+        </div>
+
+        <div id="templeList" class="list"></div>
+
+      </section>
+
+      <section id="detailView" class="view">
+
+        <div class="view-head">
+          <button class="back" onclick="showView('templesView')">‹</button>
+          <div>
+            <p class="eyebrow">Temple Detail</p>
+            <h2>寺院詳細</h2>
+          </div>
+        </div>
+
+        <div id="detailContent"></div>
+
+      </section>
+
+      <section id="favoritesView" class="view">
+
+        <div class="view-head">
+          <button class="back" onclick="showView('homeView')">‹</button>
+          <div>
+            <p class="eyebrow">Favorites</p>
+            <h2>お気に入り</h2>
+          </div>
+        </div>
+
+        <div id="favoritesList" class="list"></div>
+
+      </section>
+
+      <section id="journalView" class="view">
+
+        <div class="view-head">
+          <button class="back" onclick="showView('homeView')">‹</button>
+          <div>
+            <p class="eyebrow">Journal</p>
+            <h2>巡礼日記</h2>
+          </div>
+        </div>
+
+        <div id="journalList" class="list"></div>
+
+      </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+      <button onclick="showView('homeView')" data-view="homeView" class="active">
+        <span>⌂</span>
+        <small>ホーム</small>
+      </button>
+
+      <button onclick="showView('templesView')" data-view="templesView">
+        <span>📿</span>
+        <small>寺院</small>
+      </button>
+
+      <button onclick="showView('journalView')" data-view="journalView">
+        <span>□</span>
+        <small>日記</small>
+      </button>
+
+      <button onclick="showView('favoritesView')" data-view="favoritesView">
+        <span>🌸</span>
+        <small>お気に入り</small>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    const courses = [
+      {
+        id: "kanto88",
+        name: "関東八十八ヶ所",
+        shortName: "関東88",
+        total: 88
+      },
+      {
+        id: "bando33",
+        name: "坂東三十三観音",
+        shortName: "坂東33",
+        total: 33
+      },
+      {
+        id: "kitakanto36",
+        name: "北関東三十六不動尊",
+        shortName: "北関東36",
+        total: 36
+      }
+    ];
+
+    const temples = [
+      {
+        id: "kanto88-demo1",
+        course: "kanto88",
+        number: 1,
+        name: "関東88 寺院データ準備中",
+        reading: "じいんデータじゅんびちゅう",
+        prefecture: "群馬県",
+        address: "正式データ登録後に表示します",
+        honzon: "正式データ登録後に表示します",
+        mantra: "正式データ登録後に表示します"
+      },
+      {
+        id: "bando33-demo1",
+        course: "bando33",
+        number: 1,
+        name: "坂東33 寺院データ準備中",
+        reading: "じいんデータじゅんびちゅう",
+        prefecture: "神奈川県",
+        address: "正式データ登録後に表示します",
+        honzon: "正式データ登録後に表示します",
+        mantra: "正式データ登録後に表示します"
+      },
+      {
+        id: "kitakanto36-demo1",
+        course: "kitakanto36",
+        number: 1,
+        name: "北関東36 寺院データ準備中",
+        reading: "じいんデータじゅんびちゅう",
+        prefecture: "栃木県",
+        address: "正式データ登録後に表示します",
+        honzon: "正式データ登録後に表示します",
+        mantra: "正式データ登録後に表示します"
+      }
+    ];
+
+    const storageKey = "myjun-records";
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+
+        if (saved && saved.records) {
+          return saved;
+        }
+      } catch (error) {
+        console.log(error);
+      }
+
+      return { records: {} };
+    }
+
+    function saveState() {
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      renderAll();
+    }
+
+    function getRecord(id) {
+      if (!state.records[id]) {
+        state.records[id] = {
+          visited: false,
+          favorite: false,
+          date: "",
+          memo: ""
+        };
+      }
+
+      return state.records[id];
+    }
+
+    function getCourse(id) {
+      return courses.find(course => course.id === id);
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll(".view").forEach(view => {
+        view.classList.remove("active");
+      });
+
+      document.getElementById(viewId).classList.add("active");
+
+      document.querySelectorAll(".bottom-nav button").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.view === viewId
+        );
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (viewId === "templesView") renderTempleList();
+      if (viewId === "favoritesView") renderFavorites();
+      if (viewId === "journalView") renderJournal();
+    }
+
+    function renderCourses() {
+      const container = document.getElementById("courseCards");
+
+      container.innerHTML = courses.map(course => {
+        const visitedCount = temples.filter(temple => {
+          return (
+            temple.course === course.id &&
+            getRecord(temple.id).visited
+          );
+        }).length;
+
+        const percent = Math.round(
+          visitedCount / course.total * 100
+        );
+
+        return `
+          <button
+            class="course-card card"
+            onclick="openCourse('${course.id}')"
+          >
+            <div class="course-top">
+              <div>
+                <p class="eyebrow">${course.name}</p>
+                <h3>${course.shortName}</h3>
+                <strong>${visitedCount} / ${course.total}</strong>
+              </div>
+
+              <span class="seal">
+                ${visitedCount === course.total ? "結願" : "巡礼"}
+              </span>
+            </div>
+
+            <div class="progress">
+              <span style="width:${percent}%"></span>
+            </div>
+
+            <p class="muted">${percent}% 達成</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openCourse(courseId) {
+      document.getElementById("courseFilter").value = courseId;
+      showView("templesView");
+    }
+
+    function createListItem(temple) {
+      const record = getRecord(temple.id);
+      const course = getCourse(temple.course);
+
+      return `
+        <button
+          class="list-item"
+          onclick="openTemple('${temple.id}')"
+        >
+          <span class="number">${temple.number}</span>
+
+          <span class="meta">
+            <h3>${temple.name}</h3>
+            <p>${course.shortName}・${temple.reading}</p>
+          </span>
+
+          <span class="status ${record.visited ? "done" : "todo"}">
+            ${record.visited ? "済" : "未"}
+          </span>
+        </button>
+      `;
+    }
+
+    function renderTempleList() {
+      const selectedCourse =
+        document.getElementById("courseFilter").value;
+
+      const selectedSort =
+        document.getElementById("sortSelect").value;
+
+      const search =
+        document.getElementById("searchInput")
+          .value
+          .trim()
+          .toLowerCase();
+
+      let result = temples.filter(temple => {
+        const matchesCourse =
+          selectedCourse === "all" ||
+          temple.course === selectedCourse;
+
+        const searchText = [
+          temple.name,
+          temple.reading,
+          temple.address,
+          temple.prefecture
+        ].join(" ").toLowerCase();
+
+        return (
+          matchesCourse &&
+          (!search || searchText.includes(search))
+        );
+      });
+
+      if (selectedSort === "unvisited") {
+        result.sort((a, b) => {
+          return (
+            Number(getRecord(a.id).visited) -
+            Number(getRecord(b.id).visited)
+          );
+        });
+      }
+
+      if (selectedSort === "prefecture") {
+        result.sort((a, b) => {
+          return a.prefecture.localeCompare(b.prefecture, "ja");
+        });
+      }
+
+      if (selectedSort === "number") {
+        result.sort((a, b) => a.number - b.number);
+      }
+
+      const container =
+        document.getElementById("templeList");
+
+      container.innerHTML = result.length
+        ? result.map(createListItem).join("")
+        : emptyHtml();
+    }
+
+    function openTemple(templeId) {
+      const temple =
+        temples.find(item => item.id === templeId);
+
+      const record = getRecord(templeId);
+      const course = getCourse(temple.course);
+
+      const mapUrl =
+        "https://www.google.com/maps/search/?api=1&query=" +
+        encodeURIComponent(
+          temple.address + " " + temple.name
+        );
+
+      document.getElementById("detailContent").innerHTML = `
+        <article class="detail-card card">
+
+          <div class="temple-heading">
+            <div>
+              <p class="eyebrow">
+                ${course.name} 第${temple.number}番
+              </p>
+
+              <h2>${temple.name}</h2>
+
+              <p class="reading">${temple.reading}</p>
+            </div>
+
+            <span class="seal">
+              ${record.visited ? "済" : "未"}
+            </span>
+          </div>
+
+          <div class="info">
+            <label>住所</label>
+            <p>${temple.address}</p>
+
+            <a
+              class="primary map-button"
+              href="${mapUrl}"
+              target="_blank"
+              rel="noopener"
+            >
+              Googleマップを開く
+            </a>
+          </div>
+
+          <div class="info">
+            <label>御本尊</label>
+            <p>${temple.honzon}</p>
+          </div>
+
+          <div class="info">
+            <label>御真言</label>
+            <p>${temple.mantra}</p>
+          </div>
+
+          <div class="actions">
+            <button
+              class="primary"
+              onclick="toggleVisited('${temple.id}')"
+            >
+              ${
+                record.visited
+                  ? "参拝済みを解除"
+                  : "参拝済みにする"
+              }
+            </button>
+
+            <button
+              class="secondary ${record.favorite ? "active" : ""}"
+              onclick="toggleFavorite('${temple.id}')"
+            >
+              ${
+                record.favorite
+                  ? "🌸 お気に入り"
+                  : "お気に入りに追加"
+              }
+            </button>
+          </div>
+
+          <div class="info">
+            <label>参拝日</label>
+
+            <input
+              id="visitDate"
+              type="date"
+              value="${record.date}"
+            >
+          </div>
+
+          <div class="info">
+            <label>メモ</label>
+
+            <textarea
+              id="visitMemo"
+              placeholder="駐車場、階段、季節、思い出など"
+            >${escapeHtml(record.memo)}</textarea>
+
+            <button
+              class="primary save-button"
+              onclick="saveTempleNote('${temple.id}')"
+            >
+              記録を保存
+            </button>
+          </div>
+
+        </article>
+      `;
+
+      showView("detailView");
+    }
+
+    function toggleVisited(templeId) {
+      const record = getRecord(templeId);
+      record.visited = !record.visited;
+
+      if (record.visited && !record.date) {
+        record.date =
+          new Date().toISOString().slice(0, 10);
+      }
+
+      saveState();
+      openTemple(templeId);
+    }
+
+    function toggleFavorite(templeId) {
+      const record = getRecord(templeId);
+      record.favorite = !record.favorite;
+
+      saveState();
+      openTemple(templeId);
+    }
+
+    function saveTempleNote(templeId) {
+      const record = getRecord(templeId);
+
+      record.date =
+        document.getElementById("visitDate").value;
+
+      record.memo =
+        document.getElementById("visitMemo")
+          .value
+          .trim();
+
+      saveState();
+      openTemple(templeId);
+
+      alert("参拝記録を保存しました🌸");
+    }
+
+    function renderFavorites() {
+      const favorites = temples.filter(temple => {
+        return getRecord(temple.id).favorite;
+      });
+
+      document.getElementById("favoritesList").innerHTML =
+        favorites.length
+          ? favorites.map(createListItem).join("")
+          : emptyHtml();
+    }
+
+    function renderJournal() {
+      const visited = temples
+        .filter(temple => {
+          const record = getRecord(temple.id);
+          return record.visited && record.date;
+        })
+        .sort((a, b) => {
+          return getRecord(b.id).date.localeCompare(
+            getRecord(a.id).date
+          );
+        });
+
+      document.getElementById("journalList").innerHTML =
+        visited.length
+          ? visited.map(createListItem).join("")
+          : emptyHtml();
+    }
+
+    function renderRecent() {
+      const recent = temples
+        .filter(temple => {
+          const record = getRecord(temple.id);
+          return record.visited && record.date;
+        })
+        .sort((a, b) => {
+          return getRecord(b.id).date.localeCompare(
+            getRecord(a.id).date
+          );
+        })
+        .slice(0, 4);
+
+      document.getElementById("recentList").innerHTML =
+        recent.length
+          ? recent.map(createListItem).join("")
+          : emptyHtml();
+    }
+
+    function emptyHtml() {
+      return `
+        <div class="card empty">
+          <div class="empty-icon">🌿</div>
+          <h3>まだ記録がありません</h3>
+          <p class="muted">
+            寺院を開いて、参拝済みや
+            お気に入りを登録してみてください。
+          </p>
+        </div>
+      `;
+    }
+
+    function escapeHtml(text) {
+      return String(text || "").replace(
+        /[&<>"']/g,
+        character => {
+          const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+          };
+
+          return characters[character];
+        }
+      );
+    }
+
+    function renderAll() {
+      renderCourses();
+      renderTempleList();
+      renderFavorites();
+      renderJournal();
+      renderRecent();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
